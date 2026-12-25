@@ -12,12 +12,10 @@ Sets the wallpaper directly on the X11 root pixmap (`_XROOTPMAP_ID` / `ESETROOT_
 ## Install
 
 ```sh
-git clone https://github.com/EliBytes-larp/xbg
+git clone https://github.com/EliBytes-larp/.xbg
 cd xbg
 sh ./build.sh
 ```
-
-*(After installing, the cloned `xbg` folder removes itself automatically so only `~/.xbg` remains.)*
 
 ## Usage
 
