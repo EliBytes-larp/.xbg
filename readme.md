@@ -1,8 +1,8 @@
-# setbg
+# xbg
 
 A lightweight, zero-RAM X11 wallpaper setter written in C.
 
-Sets the wallpaper directly on the X11 root pixmap (`_XROOTPMAP_ID` / `ESETROOT_PMAP_ID`) with `RetainPermanent` and exits immediately, leaving 0 processes running in the background.
+Sets the wallpaper directly on the X11 root pixmap (`_XROOTPMAP_ID` / `ESETROOT_PMAP_ID`) with `RetainPermanent` and exits immediately, leaving 0 processes running in the background while staying fully compatible with `picom`.
 
 ## What you need
 
@@ -12,19 +12,21 @@ Sets the wallpaper directly on the X11 root pixmap (`_XROOTPMAP_ID` / `ESETROOT_
 ## Install
 
 ```sh
-git clone https://github.com/EliBytes-larp/xbg
+git clone https://github.com
 cd xbg
 sh build.sh
 ```
 
+*(After installing, the cloned `xbg` folder removes itself automatically so only `~/.xbg` remains.)*
+
 ## Usage
 
 ```sh
-setbg /path/to/wallpaper.jpg
+xbg /path/to/wallpaper.jpg
 ```
 
 Supported formats: `.jpg`, `.png`, `.bmp`, `.tga`, `.gif` (aspect-ratio fill scaling).
 
-## Config / tweaking
+## Config / Hacking
 
-Edit `~/.setbg/setbg.c` and run `setbg` — it automatically recompiles itself on change (or run `setbg --rebuild` manually).
+Edit `~/.xbg/xbg.c` and run `xbg` — it automatically recompiles itself on change (or run `xbg --rebuild` manually).
