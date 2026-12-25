@@ -13,7 +13,7 @@ Sets the wallpaper directly on the X11 root pixmap (`_XROOTPMAP_ID` / `ESETROOT_
 
 ```sh
 git clone https://github.com/EliBytes-larp/.xbg
-cd xbg
+cd .xbg
 sh ./build.sh
 ```
 
