@@ -1,31 +1,22 @@
 #!/bin/sh
-SRC_DIR="$(cd "$(dirname "$0")" && pwd)"
-chmod +x "$SRC_DIR/build.sh" 2>/dev/null
-cd "$HOME" || exit 1
+cd "$(dirname "$0")" || exit 1
+chmod +x "$0" 2>/dev/null
 
-mkdir -p "$HOME/.xbg"
-cp -f "$SRC_DIR/xbg.c" "$HOME/.xbg/xbg.c" || exit 1
-
-if [ -f "$SRC_DIR/stb_image.h" ]; then
-    cp -f "$SRC_DIR/stb_image.h" "$HOME/.xbg/stb_image.h"
-elif [ ! -f "$HOME/.xbg/stb_image.h" ]; then
-    curl -sL "https://githubusercontent.com" -o "$HOME/.xbg/stb_image.h" || exit 1
+if [ ! -f stb_image.h ]; then
+    curl -sL "https://githubusercontent.com" -o stb_image.h || exit 1
 fi
 
-cc "$HOME/.xbg/xbg.c" -o "$HOME/.xbg/xbg" -lX11 -lm -O2 || exit 1
-chmod +x "$HOME/.xbg/xbg"
+cc xbg.c -o xbg -lX11 -lm -O2 || exit 1
+chmod +x xbg
 
+TARGET="$(pwd)"
 case ":$PATH:" in
-    *":$HOME/.xbg:"*) ;;
+    *":$TARGET:"*) ;;
     *)
-        command -v fish >/dev/null 2>&1 && fish -c "fish_add_path $HOME/.xbg" 2>/dev/null
-        [ -f "$HOME/.bashrc" ] && ! grep -q '\.xbg' "$HOME/.bashrc" && echo 'export PATH="$HOME/.xbg:$PATH"' >> "$HOME/.bashrc"
-        [ -f "$HOME/.zshrc" ] && ! grep -q '\.xbg' "$HOME/.zshrc" && echo 'export PATH="$HOME/.xbg:$PATH"' >> "$HOME/.zshrc"
+        command -v fish >/dev/null 2>&1 && fish -c "fish_add_path $TARGET" 2>/dev/null
+        [ -f "$HOME/.bashrc" ] && ! grep -q "$TARGET" "$HOME/.bashrc" && echo "export PATH=\"$TARGET:\$PATH\"" >> "$HOME/.bashrc"
+        [ -f "$HOME/.zshrc" ] && ! grep -q "$TARGET" "$HOME/.zshrc" && echo "export PATH=\"$TARGET:\$PATH\"" >> "$HOME/.zshrc"
         ;;
 esac
 
-if [ "$SRC_DIR" != "$HOME/.xbg" ] && [ "$SRC_DIR" != "$HOME" ] && [ "$SRC_DIR" != "/" ]; then
-    rm -rf "$SRC_DIR"
-fi
-
-echo "Done! Only ~/.xbg remains. Run: xbg /path/to/wallpaper.jpg"
+echo "Built! Run: xbg /path/to/wallpaper.jpg"
